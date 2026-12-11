@@ -1,7 +1,7 @@
 import unittest
 import tempfile
 from os.path import dirname
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from ovos_plugin_manager.skills import find_skill_plugins
 from ovos_utils.messagebus import FakeBus
@@ -106,3 +106,27 @@ class TestDictationState(unittest.TestCase):
         with patch.object(self.skill, "speak_dialog") as mock_speak:
             self.skill.handle_stop_dictation_intent(stop_msg)
         mock_speak.assert_called_once_with("not_dictating")
+
+
+class TestGuiForEverySession(unittest.TestCase):
+    def setUp(self):
+        self.skill = DictationSkill()
+        self.skill._startup(FakeBus(), SKILL_ID)
+        self.skill.gui = MagicMock()
+        from ovos_bus_client.message import Message
+        from ovos_bus_client.session import Session
+        self.msg = Message("m", {}, {"session": Session("satellite").serialize()})
+        self.skill.start_dictation(self.msg)
+
+    def test_converse_shows_text_for_non_default_session(self):
+        from ovos_bus_client.message import Message
+        msg = Message("m", {"utterances": ["hello world"]}, self.msg.context)
+        self.skill.converse(msg)
+        self.skill.gui.show_text.assert_called_once_with("hello world")
+
+    def test_stop_shows_saved_text_for_non_default_session(self):
+        with tempfile.TemporaryDirectory() as fake_home:
+            with patch("os.path.expanduser", return_value=fake_home):
+                self.skill.stop_dictation(self.msg)
+        self.skill.gui.show_text.assert_called_once()
+        self.assertIn("saved to", self.skill.gui.show_text.call_args[0][0])
