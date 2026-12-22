@@ -1,8 +1,11 @@
-import unittest
 import tempfile
+import threading
+import unittest
 from os.path import dirname
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
+from ovos_bus_client.message import Message
+from ovos_bus_client.session import Session
 from ovos_plugin_manager.skills import find_skill_plugins
 from ovos_utils.messagebus import FakeBus
 from ovos_workshop.skill_launcher import SkillLoader
@@ -109,24 +112,62 @@ class TestDictationState(unittest.TestCase):
 
 
 class TestGuiForEverySession(unittest.TestCase):
+    """ovos-gui routes a page by the session in the message context. A page
+    without the caller's session lands on the screen of the local device."""
+
     def setUp(self):
         self.skill = DictationSkill()
         self.skill._startup(FakeBus(), SKILL_ID)
-        self.skill.gui = MagicMock()
-        from ovos_bus_client.message import Message
-        from ovos_bus_client.session import Session
-        self.msg = Message("m", {}, {"session": Session("satellite").serialize()})
-        self.skill.start_dictation(self.msg)
+        self.gui_messages = []
+        for topic in ("gui.value.set", "gui.page.show"):
+            self.skill.bus.on(topic, self.gui_messages.append)
 
-    def test_converse_shows_text_for_non_default_session(self):
-        from ovos_bus_client.message import Message
-        msg = Message("m", {"utterances": ["hello world"]}, self.msg.context)
-        self.skill.converse(msg)
-        self.skill.gui.show_text.assert_called_once_with("hello world")
+    def _start_dictation(self, session_id):
+        context = {"session": Session(session_id, lang="en-US").serialize()}
+        self.skill.start_dictation(Message("start", {"name": "notes"}, context))
+        return context
 
-    def test_stop_shows_saved_text_for_non_default_session(self):
+    def _converse(self, context, utterance):
+        # workshop runs converse in its own thread
+        done = threading.Event()
+        self.skill.bus.once("skill.converse.response", lambda _: done.set())
+        self.skill.bus.emit(Message(f"{SKILL_ID}.converse.request",
+                                    {"utterances": [utterance], "lang": "en-US"}, context))
+        self.assertTrue(done.wait(10))
+
+    def _assert_text_page_sent_to(self, session_id, text):
+        values = [m for m in self.gui_messages if m.msg_type == "gui.value.set"]
+        pages = [m for m in self.gui_messages if m.msg_type == "gui.page.show"]
+        self.assertTrue(values)
+        for message in values:
+            self.assertEqual(message.data["text"], text)
+        self.assertEqual([m.data["page_names"] for m in pages], [["SYSTEM_TextFrame"]])
+        for message in self.gui_messages:
+            self.assertEqual(message.context["session"]["session_id"], session_id)
+            self.assertEqual(message.context["skill_id"], SKILL_ID)
+
+    def _check_converse_page(self, session_id):
+        context = self._start_dictation(session_id)
+        self._converse(context, "hello from the kitchen")
+        self._assert_text_page_sent_to(session_id, "hello from the kitchen")
+
+    def _check_stop_page(self, session_id):
+        context = self._start_dictation(session_id)
         with tempfile.TemporaryDirectory() as fake_home:
-            with patch("os.path.expanduser", return_value=fake_home):
-                self.skill.stop_dictation(self.msg)
-        self.skill.gui.show_text.assert_called_once()
-        self.assertIn("saved to", self.skill.gui.show_text.call_args[0][0])
+            with patch("os.path.expanduser", return_value=fake_home), \
+                    patch.object(self.skill, "speak_dialog"):
+                self.skill.bus.emit(Message(f"{SKILL_ID}:stop_dictation.intent", {}, context))
+        self._assert_text_page_sent_to(
+            session_id, f"saved to {fake_home}/Documents/dictations/notes.txt")
+
+    def test_converse_page_keeps_satellite_session(self):
+        self._check_converse_page("satellite")
+
+    def test_converse_page_keeps_default_session(self):
+        self._check_converse_page("default")
+
+    def test_stop_page_keeps_satellite_session(self):
+        self._check_stop_page("satellite")
+
+    def test_stop_page_keeps_default_session(self):
+        self._check_stop_page("default")

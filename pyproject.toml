@@ -13,6 +13,7 @@ authors = [
 ]
 keywords = ["ovos", "skill", "plugin"]
 dependencies = [
+    "ovos-bus-client>=2.11.30a1,<3.0.0",
     "ovos-workshop>=9.5.0a1,<10.0.0"
 ]
 
@@ -20,7 +21,7 @@ dependencies = [
 test = [
     "ovoscope>=1.12.1a1,<2.0.0",
     "ovos-m2v-pipeline>=0.37.3a1",
-    "ovos-bus-client>=2.2.0a1",
+    "ovos-bus-client>=2.11.30a1",
     "ovos-core>=2.0.0a1",
     "ovos-adapt-parser>=1.6.1a1",
     "padacioso>=2.4.2a1",
