@@ -114,8 +114,7 @@ class DictationSkill(ConversationalSkill):
         with open(f"{path}/{name}.txt", "w") as f:
             f.write("\n".join(self.dictation_sessions[sess.session_id]["dictation_stack"]))
 
-        if sess.session_id == "default":
-            self.gui.show_text(f"saved to {path}/{name}.txt")
+        self.gui.show_text(f"saved to {path}/{name}.txt")
 
         self.dictation_sessions[sess.session_id]["dictating"] = False
 
@@ -182,6 +181,5 @@ class DictationSkill(ConversationalSkill):
         if self.voc_match(utterance, "stop_keyword"):
             self.handle_stop_dictation_intent(message)
         else:
-            if sess.session_id == "default":
-                self.gui.show_text(utterance)
+            self.gui.show_text(utterance)
             self.dictation_sessions[sess.session_id]["dictation_stack"].append(utterance)

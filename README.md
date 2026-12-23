@@ -18,6 +18,12 @@ The skill captures utterances and disables wake words while dictation is active.
   - save the dictation to a file
   - show the full dictation on screen
 
+## Screens and sessions
+
+The skill sends each text page with the session of the user who dictates. The GUI service uses that session to select the screen, as OVOS-GUI-1 §5.1 specifies.
+
+This needs `ovos-gui>=1.6.0a1` on the device that runs the GUI service. An older version, such as the stable release 1.3.4, ignores the session. It shows the dictated text of a satellite user on the screen of the local device.
+
 ## Examples
 * "start dictation"
 * "end dictation"
