@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.7.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.7.0a6...0.7.1a1)
+
+**Merged pull requests:**
+
+- fix: show GUI pages for every session [\#140](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/140) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.0a6](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.7.0a6) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.7.0a5...0.7.0a6)
