@@ -108,9 +108,10 @@ for said, result, answers in rows("README.md", "| You say |"):
     else:
         expected = dialogs["not_dictating"]
     check(re.findall(r'"([^"]+)"', answers) == expected, f"README: wrong answer for {sentence}")
-    named = re.search(r"`(.+)\.txt`", result)
-    if named:
-        check(sentence.endswith(" " + named.group(1)), f"README: wrong file name for {sentence}")
+    if start.fullmatch(sentence):
+        title = re.search(r" (?:named|as|for|name) (.+)$", sentence)
+        expected = "A dictation starts." + (f" The file is `{title.group(1)}.txt`." if title else "")
+        check(result == expected, f"README: wrong result for {sentence}")
     if "during a dictation" in said:
         check(has_end_word(sentence) == ("dictation ends" in result), f"README: wrong result for {sentence}")
 
