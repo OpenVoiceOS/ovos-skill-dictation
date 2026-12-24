@@ -1,3 +1,4 @@
+import os
 import tempfile
 import threading
 import unittest
@@ -109,6 +110,35 @@ class TestDictationState(unittest.TestCase):
         with patch.object(self.skill, "speak_dialog") as mock_speak:
             self.skill.handle_stop_dictation_intent(stop_msg)
         mock_speak.assert_called_once_with("not_dictating")
+
+
+class TestDictationFileName(unittest.TestCase):
+    def setUp(self):
+        self.skill = DictationSkill()
+        self.skill._startup(FakeBus(), SKILL_ID)
+
+    def _assert_saved_as(self, name, file_name):
+        context = {"session": Session("file-name", lang="en-US").serialize()}
+        self.skill.start_dictation(Message("start", {"name": name}, context))
+        with tempfile.TemporaryDirectory() as fake_home:
+            with patch("os.path.expanduser", return_value=fake_home), \
+                    patch("time.time", return_value=1234.5):
+                self.skill.stop_dictation(Message("stop", {}, context))
+            folder = f"{fake_home}/Documents/dictations"
+            self.assertEqual(os.listdir(folder), [file_name])
+            self.assertTrue(os.path.isfile(f"{folder}/{file_name}"))
+
+    def test_normal_name_is_kept(self):
+        self._assert_saved_as("Reunião de 2ª-feira v1.2", "Reunião de 2ª-feira v1.2.txt")
+
+    def test_name_with_slash(self):
+        self._assert_saved_as("shopping/monday", "shopping-monday.txt")
+
+    def test_name_with_backslash(self):
+        self._assert_saved_as("shopping\\monday", "shopping-monday.txt")
+
+    def test_name_of_only_dots_uses_timestamp(self):
+        self._assert_saved_as("..", "1234.5.txt")
 
 
 class TestGuiForEverySession(unittest.TestCase):
