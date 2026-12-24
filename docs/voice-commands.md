@@ -22,7 +22,7 @@ With no active dictation, each of these sentences starts a dictation.
 | "start dictation named meeting notes" | `meeting notes.txt` |
 | "take a note as grocery list" | `grocery list.txt` |
 
-The name is free text. The file `locale/<lang>/intents/name.entity` gives the intent engine example titles, such as "shopping list" and "journal". It is not a closed list: the title "homework" fills the name too.
+The name is free text. Some characters change in the file name. See [The file](dictation.md#the-file). The file `locale/<lang>/intents/name.entity` gives the intent engine example titles, such as "shopping list" and "journal". It is not a closed list: the title "homework" fills the name too.
 
 The skill answers "dictation started" or "ok, i am ready for dictation".
 

@@ -37,9 +37,9 @@ The skill has sentences for 19 languages. For example, say "faz uma nota" (pt-PT
 
 ## Where the note goes
 
-The skill writes the file to `~/Documents/dictations/` on the machine that runs the skill. It writes the file when the dictation ends. A file with the same name is overwritten.
+The skill writes the file to `~/Documents/dictations/` on the machine that runs the skill. It writes the file when the dictation ends. A file with the same file name is overwritten. Some characters of a spoken name change in the file name. See [The file](docs/dictation.md#the-file).
 
-A stop command from a satellite ends its dictation but does not write the file. See [Stop commands](docs/dictation.md#stop-commands).
+A stop command from a satellite ends its dictation but does not write the file. See [Stop commands](docs/dictation.md#stop-commands) and [issue #144](https://github.com/OpenVoiceOS/ovos-skill-dictation/issues/144).
 
 ## Settings
 

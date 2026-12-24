@@ -10,7 +10,7 @@ An OpenVoiceOS conversational skill that writes spoken sentences to a text file.
 | `locale/<lang>/intents/` | `start_dictation.intent`, `stop_dictation.intent`, `stop_keyword.voc`, `name.entity` |
 | `locale/<lang>/dialogs/` | spoken answers |
 | `locale/<lang>/skill.json` | skill metadata |
-| `test/unittests/` | loading, dictation state, GUI session tests |
+| `test/unittests/` | loading, dictation state, file name, GUI session tests |
 | `test/end2end/` | intent routing tests and golden utterances |
 | `pyproject.toml` | package, dependencies, entry point `ovos-skill-dictation.openvoiceos` |
 | `version.py` | version, written by the release workflow |

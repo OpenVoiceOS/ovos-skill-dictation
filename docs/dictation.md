@@ -29,9 +29,12 @@ OpenVoiceOS keeps a skill in the converse stage for a limited time after the las
 ## The file
 
 - The folder is `~/Documents/dictations/` of the user that runs the skill. The skill makes the folder.
-- The file name is the name that you said, with the extension `.txt`. Without a name, it is the Unix time of the start.
+- The file has the extension `.txt`.
+- With a name, the file name is the name that you said. Each `/`, `\` and null character in it becomes `-`. For example, the name "shopping/monday" gives `shopping-monday.txt`.
+- Without a name, the file name is the Unix time of the start.
+- If the name has only dots and spaces, the file name is the Unix time at which the skill writes the file.
 - Each sentence is one line of the file.
-- A file with the same name is overwritten.
+- A file with the same file name is overwritten.
 - The text stays in memory until the dictation ends. A restart of the skill during a dictation loses the text.
 
 ## Sessions and satellites
@@ -44,9 +47,9 @@ The stop pipeline of OpenVoiceOS can end a dictation before the converse stage s
 
 For the local device, which has the default session, the skill writes the file.
 
-For any other session, such as a satellite, a stop command ends the dictation but does not write the file of that session. To write it, say "stop dictation" before you start another dictation. The skill answers "I am not dictating at this moment" and writes the file.
+For any other session, such as a satellite, a stop command ends the dictation but does not write the file of that session. To write it, say "stop dictation" before you start another dictation. The skill answers "I am not dictating at this moment" and writes the file. See [issue #144](https://github.com/OpenVoiceOS/ovos-skill-dictation/issues/144).
 
-When a stop command ends the dictation of such a session, it also acts on the local device. The skill sends the listen mode request with the default session, not with the session of the satellite. The local listener gets the request. If the local device has an active dictation, the skill ends it and writes its file. If the local device has a dictation that ended, the skill writes that file again.
+When a stop command ends the dictation of such a session, it also acts on the local device. The skill sends the listen mode request with the default session, not with the session of the satellite. The local listener gets the request. If the local device has an active dictation, the skill ends it and writes its file. If the local device has a dictation that ended, the skill writes the text of that dictation again.
 
 The listener of the satellite does not get that request. A satellite listener in continuous mode stays in that mode until the user says "stop dictation".
 
