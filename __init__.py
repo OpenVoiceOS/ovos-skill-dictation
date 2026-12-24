@@ -1,4 +1,5 @@
 import os.path
+import re
 import time
 
 from ovos_bus_client.message import Message
@@ -110,7 +111,9 @@ class DictationSkill(ConversationalSkill):
 
         path = f"{os.path.expanduser('~')}/Documents/dictations"
         os.makedirs(path, exist_ok=True)
-        name = self.dictation_sessions[sess.session_id]["file_name"] or time.time()
+        name = re.sub(r"[/\\\0]", "-", self.dictation_sessions[sess.session_id]["file_name"] or "")
+        if not name.strip(". "):
+            name = str(time.time())
         with open(f"{path}/{name}.txt", "w") as f:
             f.write("\n".join(self.dictation_sessions[sess.session_id]["dictation_stack"]))
 
