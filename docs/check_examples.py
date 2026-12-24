@@ -127,8 +127,9 @@ page = "docs/voice-commands.md"
 for said, file_name in rows(page, "| You say | File name |"):
     sentence = said.strip('"')
     check(bool(start.fullmatch(sentence)), f"{page}: not a start sentence: {sentence}")
-    if file_name.endswith(".txt`"):
-        check(sentence.endswith(" " + file_name.strip("`")[:-4]), f"{page}: wrong file name for {sentence}")
+    title = re.search(r" (?:named|as|for|name) (.+)$", sentence)
+    expected = f"`{title.group(1)}.txt`" if title else "the time of the start"
+    check(file_name == expected, f"{page}: wrong file name for {sentence}")
 
 for said, during, idle in rows(page, "| You say | During a dictation |"):
     sentence = said.strip('"')
@@ -189,6 +190,9 @@ for key in defaults:
 sent = set(re.findall(r'"(recognizer_loop:[\w.]+)"', source))
 table = {row[0].strip("`") for row in rows(page, "| Message |")}
 check(table == sent, f"{page}: messages {table} differ from {sent}")
+start_mode = re.search(r'\{"mode": "(\w+)"\}', source).group(1)
+for _, _, data in rows(page, "| Message |"):
+    check(re.findall(r"`(\w+)`", data) == ["mode", start_mode] + [mode for _, mode in order], f"{page}: modes differ")
 
 with (ROOT / "pyproject.toml").open("rb") as f:
     skill_id = next(iter(tomllib.load(f)["project"]["entry-points"]["ovos.plugin.skill"]))

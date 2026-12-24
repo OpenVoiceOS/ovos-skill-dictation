@@ -36,7 +36,7 @@ OpenVoiceOS keeps a skill in the converse stage for a limited time after the las
 
 ## Sessions and satellites
 
-Each session has its own dictation. A HiveMind satellite has its own session, so two users can dictate at the same time. All the files go to the machine that runs the skill.
+Each session has its own dictation. A HiveMind satellite has its own session, so a satellite user has a separate note. The sessions share the listen mode of the local device. See [Listen mode](#listen-mode). All the files go to the machine that runs the skill.
 
 ### Stop commands
 
@@ -46,7 +46,9 @@ For the local device, which has the default session, the skill writes the file.
 
 For any other session, such as a satellite, a stop command ends the dictation but does not write the file of that session. To write it, say "stop dictation" before you start another dictation. The skill answers "I am not dictating at this moment" and writes the file.
 
-When a stop command ends the dictation of such a session, it also acts on the local device. The skill sends the listen mode request with the default session, not with the session of the satellite. If the local device has an active dictation, the skill ends it and writes its file. If the local device has a dictation that ended, the skill writes that file again.
+When a stop command ends the dictation of such a session, it also acts on the local device. The skill sends the listen mode request with the default session, not with the session of the satellite. The local listener gets the request. If the local device has an active dictation, the skill ends it and writes its file. If the local device has a dictation that ended, the skill writes that file again.
+
+The listener of the satellite does not get that request. A satellite listener in continuous mode stays in that mode until the user says "stop dictation".
 
 ### A second start
 
@@ -63,6 +65,8 @@ At the start, the skill asks the listener for continuous mode. In this mode you 
 | both are `false` (the default) | `wakeword` |
 
 The first row that applies wins.
+
+`ovos-dinkum-listener` on the local device obeys these requests from every session. When a satellite user starts a dictation, the local device also listens without a wake word. When that dictation ends, the local device returns to its configured mode, also in the middle of a local dictation.
 
 ## The screen
 
