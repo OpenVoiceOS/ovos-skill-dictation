@@ -47,6 +47,8 @@ The sentences in `stop_dictation.intent` do not all contain an end word. During 
 | "cancel dictation" | goes into the note | "I am not dictating at this moment" |
 | "i have finished dictating" | goes into the note | "I am not dictating at this moment" |
 
+The column "During a dictation" is true until the converse timeout. After a longer silence, these sentences reach the normal intents. The stop intent of this skill then ends the dictation. See [How a dictation works](dictation.md#converse).
+
 ## Languages
 
 Each language has its own start sentences and end words. The skill uses the lists of the session language.

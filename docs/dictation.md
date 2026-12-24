@@ -24,7 +24,7 @@ flowchart TD
 
 The skill takes the sentences of a dictation through the converse stage of OpenVoiceOS. The default pipeline has this stage, `ovos-converse-pipeline-plugin`. Without it, the skill does not get the sentences.
 
-OpenVoiceOS keeps a skill in the converse stage for a limited time after the last sentence that the skill took. The `skills.converse.timeout` key sets that time, with a default of 300 seconds. The skill does not extend it. After a longer silence, the next sentence goes to the normal intents and not into the note. The dictation stays active and the listener stays in continuous mode. Say "stop dictation" to write the file.
+OpenVoiceOS keeps a skill in the converse stage for a limited time after the last sentence that the skill took. The `skills.converse.timeout` key sets that time, with a default of 300 seconds. The skill does not extend it. After a longer silence, the converse stage gives the skill no more sentences. Each later sentence goes to the normal intents and not into the note. The dictation stays active and the listener stays in continuous mode. A sentence of `stop_dictation.intent` still reaches the skill through the normal intents. Say "stop dictation" to write the file with the text from before the silence.
 
 ## The file
 
@@ -45,6 +45,8 @@ The stop pipeline of OpenVoiceOS can end a dictation before the converse stage s
 For the local device, which has the default session, the skill writes the file.
 
 For any other session, such as a satellite, a stop command ends the dictation but does not write the file of that session. To write it, say "stop dictation" before you start another dictation. The skill answers "I am not dictating at this moment" and writes the file.
+
+When a stop command ends the dictation of such a session, it also acts on the local device. The skill sends the listen mode request with the default session, not with the session of the satellite. If the local device has an active dictation, the skill ends it and writes its file. If the local device has a dictation that ended, the skill writes that file again.
 
 ### A second start
 

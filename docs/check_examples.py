@@ -96,14 +96,21 @@ langs = sorted(p.name for p in LOCALE.iterdir() if p.is_dir())
 start = intent_pattern("en-US", "start_dictation")
 stop = intent_pattern("en-US", "stop_dictation")
 dialogs = {p.stem: lines(p) for p in (LOCALE / "en-US" / "dialogs").glob("*.dialog")}
-spoken = {line for group in dialogs.values() for line in group}
 
 # README: "What to say"
 for said, result, answers in rows("README.md", "| You say |"):
     sentence = re.match(r'"([^"]+)"', said).group(1)
     check(bool(start.fullmatch(sentence) or stop.fullmatch(sentence)), f"README: unknown sentence {sentence}")
-    for answer in re.findall(r'"([^"]+)"', answers):
-        check(answer in spoken, f"README: no dialog line '{answer}'")
+    if start.fullmatch(sentence):
+        expected = dialogs["start"]
+    elif "during a dictation" in said:
+        expected = dialogs["stop"] if has_end_word(sentence) else []
+    else:
+        expected = dialogs["not_dictating"]
+    check(re.findall(r'"([^"]+)"', answers) == expected, f"README: wrong answer for {sentence}")
+    named = re.search(r"`(.+)\.txt`", result)
+    if named:
+        check(sentence.endswith(" " + named.group(1)), f"README: wrong file name for {sentence}")
     if "during a dictation" in said:
         check(has_end_word(sentence) == ("dictation ends" in result), f"README: wrong result for {sentence}")
 
@@ -129,6 +136,9 @@ for said, during, idle in rows(page, "| You say | During a dictation |"):
     expected = "ends it" if has_end_word(sentence) else "goes into the note"
     check(during == expected, f"{page}: '{sentence}' {expected}")
     check(idle.strip('"') in dialogs["not_dictating"], f"{page}: not_dictating dialog differs")
+
+answered = re.search(r"^The skill answers (.+)\.$", read(page), re.M)
+check(bool(answered) and re.findall(r'"([^"]+)"', answered.group(1)) == dialogs["start"], f"{page}: start dialog differs")
 
 table = rows(page, "| Language |")
 listed = []
@@ -160,10 +170,19 @@ table = {key.strip("`"): default.strip("`") for key, default, _ in rows("README.
 check(table == defaults, f"README: keys {table} differ from the source {defaults}")
 
 page = "docs/dictation.md"
-modes = {n.value.value for n in ast.walk(tree)
-         if isinstance(n, ast.Return) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str)}
-table = rows(page, "| Configuration |")
-check({mode.strip("`") for _, mode in table} == modes, f"{page}: modes differ from {modes}")
+func = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "default_listen_mode")
+node = next(n for n in func.body if isinstance(n, ast.If))
+order = []
+while isinstance(node, ast.If):
+    order.append((node.test.args[0].value, node.body[0].value.value))
+    node = node.orelse[0]
+order.append(("both", node.value.value))
+table = [(re.search(r"continuous_listen|hybrid_listen|both", cfg).group(), mode.strip("`"))
+         for cfg, mode in rows(page, "| Configuration |")]
+check(table == order, f"{page}: mode rows differ from {order}")
+for key, _, effect in rows("README.md", "| Key |"):
+    mode = dict(order).get(key.strip("`").removeprefix("listener."))
+    check(f"returns to {mode} mode" in effect, f"README: wrong effect for {key}")
 for key in defaults:
     check(f"`{key}`" in read(page), f"{page}: key {key} missing")
 
@@ -177,6 +196,8 @@ check(f"`{skill_id}`" in read(page), f"{page}: skill ID is not {skill_id}")
 check(json.loads(read("locale/en-US/skill.json"))["skill_id"] == skill_id, "skill.json: skill ID differs")
 check("/Documents/dictations" in source and "~/Documents/dictations/" in read(page), f"{page}: folder differs")
 check(dialogs["already_dictating"][0] in read(page), f"{page}: already_dictating dialog differs")
+answered = re.search(r'The skill answers "([^"]+)" and writes the file', read(page))
+check(bool(answered) and [answered.group(1)] == dialogs["not_dictating"], f"{page}: not_dictating answer differs")
 
 for error in errors:
     print("DIFF:", error)
