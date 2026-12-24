@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.7.2a1) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.7.1a1...0.7.2a1)
+
+**Merged pull requests:**
+
+- fix: the dictation name becomes a plain file name [\#143](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.1a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.7.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.7.0a6...0.7.1a1)
@@ -240,6 +248,418 @@
 ## [V0.2.21](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.21) (2026-02-27)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.21...V0.2.21)
+
+## [0.2.21](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.21) (2026-02-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.21a2...0.2.21)
+
+**Merged pull requests:**
+
+- Release 0.2.21a2 [\#75](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/75) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.21a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.21a2) (2026-02-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.21a1...0.2.21a2)
+
+## [0.2.21a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.21a1) (2026-02-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a11...0.2.21a1)
+
+**Merged pull requests:**
+
+- fix: is\_dictating [\#71](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/71) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.20a11](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a11) (2026-02-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a10...0.2.20a11)
+
+## [0.2.20a10](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a10) (2026-02-03)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a9...0.2.20a10)
+
+**Merged pull requests:**
+
+- Update actions/setup-python action to v6 [\#66](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/66) ([renovate[bot]](https://github.com/apps/renovate))
+- Update actions/checkout action to v6 [\#64](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/64) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.2.20a9](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a9) (2026-01-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a8...0.2.20a9)
+
+## [0.2.20a8](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a8) (2026-01-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a7...0.2.20a8)
+
+**Merged pull requests:**
+
+- da-dk/translate [\#70](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/70) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+- ca-es/translate [\#69](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/69) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.20a7](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a7) (2025-12-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a6...0.2.20a7)
+
+**Merged pull requests:**
+
+- Update dependency ovos-workshop to v8 [\#67](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/67) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.2.20a6](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a6) (2025-12-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a5...0.2.20a6)
+
+**Merged pull requests:**
+
+- Update stefanzweifel/git-auto-commit-action action to v7 [\#68](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/68) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.2.20a5](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a5) (2025-12-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a4...0.2.20a5)
+
+**Merged pull requests:**
+
+- Update dependency python to 3.14 [\#63](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/63) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.2.20a4](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a4) (2025-12-18)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a3...0.2.20a4)
+
+**Merged pull requests:**
+
+- Release 0.2.20a4 [\#62](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/62) ([github-actions[bot]](https://github.com/apps/github-actions))
+- Configure Renovate [\#61](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/61) ([renovate[bot]](https://github.com/apps/renovate))
+
+## [0.2.20a3](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a3) (2025-11-20)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a2...0.2.20a3)
+
+**Merged pull requests:**
+
+- Release 0.2.20a3 [\#60](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/60) ([github-actions[bot]](https://github.com/apps/github-actions))
+- es-es/translate [\#59](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/59) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.20a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a2) (2025-11-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.20a1...0.2.20a2)
+
+**Merged pull requests:**
+
+- Release 0.2.20a2 [\#58](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/58) ([github-actions[bot]](https://github.com/apps/github-actions))
+- es-es/translate [\#57](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/57) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.20a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.20a1) (2025-09-29)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.19...0.2.20a1)
+
+**Merged pull requests:**
+
+- Release 0.2.20a1 [\#56](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/56) ([github-actions[bot]](https://github.com/apps/github-actions))
+- Add pt-BR [\#55](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/55) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [V0.2.19](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.19) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.19...V0.2.19)
+
+## [0.2.19](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.19) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.19a1...0.2.19)
+
+**Merged pull requests:**
+
+- Release 0.2.19a1 [\#54](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/54) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.19a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.19a1) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.18...0.2.19a1)
+
+**Merged pull requests:**
+
+- fix:workshop 7.0.0 compat [\#53](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/53) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.18](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.18) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.18...0.2.18)
+
+## [V0.2.18](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.18) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.18a1...V0.2.18)
+
+**Merged pull requests:**
+
+- Release 0.2.18a1 [\#52](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/52) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.18a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.18a1) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.17...0.2.18a1)
+
+**Merged pull requests:**
+
+- fix: workshop 6.0.0 compat [\#51](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/51) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.17](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.17) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.17...0.2.17)
+
+## [V0.2.17](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.17) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.17a1...V0.2.17)
+
+**Merged pull requests:**
+
+- Release 0.2.17a1 [\#50](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/50) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.17a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.17a1) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.16a2...0.2.17a1)
+
+**Merged pull requests:**
+
+- fix: automations [\#49](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/49) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.16a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.16a2) (2025-06-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.16a1...0.2.16a2)
+
+**Merged pull requests:**
+
+- Release 0.2.16a2 [\#48](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/48) ([github-actions[bot]](https://github.com/apps/github-actions))
+- Fix/session [\#47](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/47) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.16a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.16a1) (2025-06-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.15...0.2.16a1)
+
+**Merged pull requests:**
+
+- Release 0.2.16a1 [\#46](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/46) ([github-actions[bot]](https://github.com/apps/github-actions))
+- gl/translate [\#45](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/45) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.15](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.15) (2025-05-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.15...0.2.15)
+
+## [V0.2.15](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.15) (2025-05-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.15a1...V0.2.15)
+
+**Merged pull requests:**
+
+- Release 0.2.15a1 [\#44](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/44) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.15a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.15a1) (2025-05-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.14...0.2.15a1)
+
+**Merged pull requests:**
+
+- fix: error in translations [\#43](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/43) ([JarbasAl](https://github.com/JarbasAl))
+
+## [V0.2.14](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.14) (2025-03-16)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.14...V0.2.14)
+
+## [0.2.14](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.14) (2025-03-16)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.14a1...0.2.14)
+
+**Merged pull requests:**
+
+- Release 0.2.14a1 [\#42](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/42) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.14a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.14a1) (2025-03-16)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.13...0.2.14a1)
+
+**Merged pull requests:**
+
+- updating German translation [\#41](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/41) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.13](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.13) (2025-02-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.13...0.2.13)
+
+## [V0.2.13](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.13) (2025-02-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.13a2...V0.2.13)
+
+**Merged pull requests:**
+
+- Release 0.2.13a2 [\#40](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/40) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.13a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.13a2) (2025-02-28)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.13a1...0.2.13a2)
+
+**Merged pull requests:**
+
+- Translations update [\#39](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/39) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.13a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.13a1) (2025-02-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.12...0.2.13a1)
+
+## [V0.2.12](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.12) (2025-01-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.12...V0.2.12)
+
+## [0.2.12](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.12) (2025-01-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.12a1...0.2.12)
+
+**Merged pull requests:**
+
+- Release 0.2.12a1 [\#37](https://github.com/OpenVoiceOS/ovos-skill-dictation/pull/37) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.12a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.12a1) (2025-01-27)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.11a1...0.2.12a1)
+
+## [0.2.11a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.11a1) (2025-01-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.10...0.2.11a1)
+
+## [0.2.10](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.10) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.10...0.2.10)
+
+## [V0.2.10](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.10) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.10a1...V0.2.10)
+
+## [0.2.10a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.10a1) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.9...0.2.10a1)
+
+## [V0.2.9](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.9) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.9...V0.2.9)
+
+## [0.2.9](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.9) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.9a1...0.2.9)
+
+## [0.2.9a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.9a1) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.8...0.2.9a1)
+
+## [0.2.8](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.8) (2024-11-30)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.8...0.2.8)
+
+## [V0.2.8](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.8) (2024-11-30)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.8a1...V0.2.8)
+
+## [0.2.8a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.8a1) (2024-11-30)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.7...0.2.8a1)
+
+## [0.2.7](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.7) (2024-11-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.7...0.2.7)
+
+## [V0.2.7](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.7) (2024-11-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.7a1...V0.2.7)
+
+## [0.2.7a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.7a1) (2024-11-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.6...0.2.7a1)
+
+## [V0.2.6](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.6) (2024-11-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.6...V0.2.6)
+
+## [0.2.6](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.6) (2024-11-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.6a1...0.2.6)
+
+## [0.2.6a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.6a1) (2024-11-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.5...0.2.6a1)
+
+## [V0.2.5](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.5) (2024-11-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.5...V0.2.5)
+
+## [0.2.5](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.5) (2024-11-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.5a1...0.2.5)
+
+## [0.2.5a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.5a1) (2024-11-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.4...0.2.5a1)
+
+## [V0.2.4](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.4) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.4...V0.2.4)
+
+## [0.2.4](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.4) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.4a1...0.2.4)
+
+## [0.2.4a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.4a1) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.3...0.2.4a1)
+
+## [V0.2.3](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.3) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.3...V0.2.3)
+
+## [0.2.3](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.3) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.3a1...0.2.3)
+
+## [0.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.3a1) (2024-11-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.2a1...0.2.3a1)
+
+## [0.2.2a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.2a1) (2024-11-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.1...0.2.2a1)
+
+## [V0.2.1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.1) (2024-11-01)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.1...V0.2.1)
+
+## [0.2.1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.1) (2024-11-01)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.1a1...0.2.1)
+
+## [0.2.1a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.1a1) (2024-10-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.0...0.2.1a1)
+
+## [V0.2.0](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.0) (2024-10-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.0...V0.2.0)
+
+## [0.2.0](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.0) (2024-10-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/0.2.0a4...0.2.0)
+
+## [0.2.0a4](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/0.2.0a4) (2024-10-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.0a3...0.2.0a4)
+
+## [V0.2.0a3](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.0a3) (2024-10-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.0a2...V0.2.0a3)
+
+## [V0.2.0a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.0a2) (2024-10-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.2.0a1...V0.2.0a2)
+
+## [V0.2.0a1](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.2.0a1) (2024-10-06)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.1.0...V0.2.0a1)
+
+## [V0.1.0](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.1.0) (2024-09-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/V0.1.0a2...V0.1.0)
+
+## [V0.1.0a2](https://github.com/OpenVoiceOS/ovos-skill-dictation/tree/V0.1.0a2) (2024-09-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-dictation/compare/31f7b8b60b816c2b227f8e3478daeb32d73c02b6...V0.1.0a2)
 
 
 
